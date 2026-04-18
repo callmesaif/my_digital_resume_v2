@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media print {
+  /* Hide UI Elements */
+  nav, .pointer-events-none, button, footer, #contact {
+    display: none !important;
+  }
+
+  /* Reset Background for Paper */
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Professional A4 Layout */
+  .max-w-6xl {
+    max-width: 100% !important;
+    width: 100% !important;
+    display: block !important; /* Stack columns on top of each other */
+  }
+
+  header {
+    width: 100% !important;
+    position: relative !important;
+    height: auto !important;
+    border-bottom: 2px solid #333 !important;
+    padding-bottom: 20px !important;
+    margin-bottom: 30px !important;
+  }
+
+  main {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  /* Text Colors for Black & White Printing */
+  h1, h2, h3, h4, p, span, li {
+    color: black !important;
+  }
+
+  .text-blue-400, .text-slate-400 {
+    color: #333 !important;
+  }
+
+  /* Experience & Project Cards Reset */
+  .bg-slate-900\/40, .hover\:bg-slate-800\/20 {
+    background: transparent !important;
+    border: none !important;
+    padding-left: 0 !important;
+    margin-bottom: 15px !important;
+  }
+
+  /* Page Breaks to avoid cutting text */
+  section {
+    page-break-inside: avoid;
+    margin-bottom: 25px !important;
+  }
+}
