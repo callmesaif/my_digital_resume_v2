@@ -198,7 +198,7 @@ export default function Home() {
           </section>
 
           <footer className="text-[10px] text-slate-600 border-t border-slate-800 pt-8 pb-20 print:hidden">
-            <p>Built with Next.js, Tailwind CSS & Framer Motion. Deployed on Vercel. © 2026 {DATA.name}</p>
+            <p>Built with Next.js, Tailwind CSS & Motion. © 2026 {DATA.name}</p>
           </footer>
         </main>
       </div>
