@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
 import { DATA } from '../data/content';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import Image from 'next/image';
 
 // --- Custom Icons ---
