@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Saif ur Rehman — SR Developer Logo</title>
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#0878ff"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#aebdce"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#0878ff"/></linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="244" fill="#030b1b" stroke="#020617" stroke-width="10"/>
+  <circle cx="256" cy="256" r="229" fill="none" stroke="url(#ring)" stroke-width="12"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#dce8f6" stroke-width="5" stroke-dasharray="420 95" transform="rotate(-35 256 256)"/>
+  <g fill="none" stroke-linecap="round" stroke-width="7">
+    <path d="M177 139h68l28-28" stroke="#00dff5"/><circle cx="174" cy="139" r="10" stroke="#00dff5"/><circle cx="280" cy="108" r="10" stroke="#00dff5"/>
+    <path d="M280 373h-68l-28 28" stroke="#e8f2ff"/><circle cx="282" cy="373" r="10" stroke="#e8f2ff"/><circle cx="174" cy="404" r="10" stroke="#00dff5"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="220" letter-spacing="-25"><text x="86" y="306" fill="url(#silver)">S</text><text x="237" y="345" fill="url(#cyan)">R</text></g>
+  <g fill="none" stroke="url(#ring)" stroke-width="10" stroke-linecap="square"><path d="M74 244l-28 12 28 12M438 244l28 12-28 12"/></g>
+</svg>
