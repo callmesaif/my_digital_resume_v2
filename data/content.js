@@ -2,10 +2,10 @@
 
 export const DATA = {
   // --- Personal Info ---
-  name: "Saif ur Rehman", // Apna pura naam yahan likhein
+  name: "Saif ur Rehman",
   role: "Full-Stack Developer & Digital Strategist",
-  about: "I am a Next.js Developer passionate about building high-performance web applications and managing successful digital communities. With expertise in modern web technologies and a track record of growing YouTube channels like 'Rails PK' and 'Castle Crusher', I bridge the gap between technical development and creative content strategy.",
-  
+  about: "I am a Next.js Developer passionate about building high-performance web applications and growing digital communities. I combine modern web technologies with creative content strategy to build useful products and engaging online experiences.",
+
   // --- Social Links ---
   contact: {
     email: "saifurrehman9908@gmail.com",
@@ -26,12 +26,6 @@ export const DATA = {
       company: "Rails PK (YouTube)",
       date: "2024 - Present",
       desc: "Managing Pakistan's niche railway content. Implemented a 40/60 crowdfunding model for high-class travel documentaries and optimized channel growth through data-driven SEO."
-    },
-    {
-      title: "Gaming Strategist & Creator",
-      company: "Castle Crusher (YouTube)",
-      date: "2029 - Present",
-      desc: "Producing high-level Clash of Clans attack strategy content. Responsible for brand identity, video editing, and community engagement."
     }
   ],
 
@@ -39,7 +33,7 @@ export const DATA = {
   projects: [
     {
       title: "Next.js Digital Resume",
-      tech: "Next.js, Tailwind CSS, Framer Motion, Vercel",
+      tech: "Next.js, Tailwind CSS, Motion, Vercel",
       desc: "A high-performance single-page application featuring live spotlight effects, intersection observers for navigation, and a fully responsive professional layout."
     },
     {
@@ -49,7 +43,6 @@ export const DATA = {
     }
   ],
 
-  // --- Certifications ---
   // --- Certifications ---
   certifications: [
     {
