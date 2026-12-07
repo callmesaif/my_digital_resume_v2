@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 // Merged Metadata for SEO and Favicons
 export const metadata: Metadata = {
-  title: "Digital Resume | Saif Ur Rehman",
-  description: "Professional Portfolio of Saif Ur Rehman - Full-Stack Developer & Digital Strategist",
-  // RealFaviconGenerator ki requirement:
+  title: "Saif ur Rehman | Developer Portfolio",
+  description: "Portfolio and digital resume of Saif ur Rehman — Full-Stack Developer & Digital Strategist.",
   appleWebApp: {
-    title: "Digital Resume",
+    title: "Saif ur Rehman",
     statusBarStyle: "default",
     capable: true,
   },
-  // Manifest link karne ke liye:
-  manifest: "/site.webmanifest",
   icons: {
     icon: [
       { url: "/favicon.ico" },
-      { url: "/icon.png", type: "image/png" },
+      { url: "/logo.svg", type: "image/svg+xml" },
     ],
     apple: [
       { url: "/apple-touch-icon.png" },
@@ -47,6 +45,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#030712]">
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
