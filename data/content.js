@@ -31,13 +31,14 @@ export const DATA = {
       title: "Digital Resume & Portfolio",
       tech: "Next.js, Tailwind CSS, Motion, Vercel",
       desc: "A high-performance personal portfolio with responsive navigation, animated content, print-ready CV layout, and live GitHub project discovery.",
-      liveUrl: "https://saifurrehman-one.vercel.app/",
+      liveUrl: "https://workwithsaifee.vercel.app/",
       repoUrl: "https://github.com/callmesaif/my_digital_resume_v2"
     },
     {
       title: "Swaad Cafe",
       tech: "Next.js, Supabase, Tailwind CSS",
-      desc: "A restaurant website and ordering experience prototype, with bilingual UX planning and an admin-oriented order management workflow.",
+      desc: "A restaurant website and ordering experience, with bilingual UX and an admin-oriented order management workflow.",
+      liveUrl: "https://swaadcafembdin.vercel.app/",
       repoUrl: "https://github.com/callmesaif/Swaad_Cafe_Mandi_Bahauddin"
     },
     {
