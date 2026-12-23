@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { DATA } from "../data/content";
@@ -18,7 +18,7 @@ function SectionTitle({ eyebrow, children }: { eyebrow: string; children: React.
 }
 
 export default function Home() {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const spotlightRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState("about");
   const [repositories, setRepositories] = useState<GitHubRepo[]>([]);
   const [reposLoading, setReposLoading] = useState(true);
@@ -26,8 +26,20 @@ export default function Home() {
   const [contactStatus, setContactStatus] = useState("");
 
   useEffect(() => {
-    const move = (event: MouseEvent) => setMousePos({ x: event.clientX, y: event.clientY });
-    window.addEventListener("mousemove", move, { passive: true });
+    let frame = 0;
+    const move = (event: MouseEvent) => {
+      if (frame) cancelAnimationFrame(frame);
+      const { clientX, clientY } = event;
+      frame = requestAnimationFrame(() => {
+        spotlightRef.current?.style.setProperty("--pointer-x", `${clientX}px`);
+        spotlightRef.current?.style.setProperty("--pointer-y", `${clientY}px`);
+        frame = 0;
+      });
+    };
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (canHover && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.addEventListener("pointermove", move, { passive: true });
+    }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) setActiveSection(entry.target.id);
@@ -35,7 +47,8 @@ export default function Home() {
     }, { rootMargin: "-25% 0px -60% 0px", threshold: 0 });
     document.querySelectorAll("section[id]").forEach((section) => observer.observe(section));
     return () => {
-      window.removeEventListener("mousemove", move);
+      window.removeEventListener("pointermove", move);
+      if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
     };
   }, []);
@@ -78,12 +91,12 @@ export default function Home() {
 
   return (
     <div className="portfolio-shell">
-      <div className="spotlight print:hidden" style={{ background: `radial-gradient(520px at ${mousePos.x}px ${mousePos.y}px, rgba(37,99,235,.12), transparent 78%)` }} />
+      <div ref={spotlightRef} className="spotlight print:hidden" aria-hidden="true" />
       <div className="portfolio-layout">
         <header className="profile-panel">
           <div className="profile-main">
             <motion.div className="avatar-wrap" initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .6 }}>
-              <Image src="/profile.jpg" alt={DATA.name} fill priority sizes="132px" className="avatar-image" />
+              <Image src="/profile.jpg" alt={DATA.name} fill priority sizes="(max-width: 700px) 84px, 124px" className="avatar-image" />
             </motion.div>
             <p className="profile-kicker">PERSONAL PORTFOLIO</p>
             <h1>{DATA.name}</h1>
@@ -100,11 +113,14 @@ export default function Home() {
             </div>
             <span className="copyright-note">© 2026 {DATA.name}</span>
           </div>
+          <div className="print-contact">
+            <span>{DATA.contact.email}</span><span>GitHub: github.com/callmesaif</span><span>LinkedIn: linkedin.com/in/swordofallah</span>
+          </div>
         </header>
 
         <main className="content-panel">
           <nav className="mobile-nav" aria-label="Portfolio sections">{navLinks}</nav>
-          <motion.section id="about" className="about-section content-section" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }}>
+          <motion.section id="about" className="about-section content-section" initial={{ opacity: 1, y: 0 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3 }}>
             <span className="eyebrow">HELLO, I'M SAIF</span>
             <h2 className="intro-heading">Turning ideas into <span>digital experiences.</span></h2>
             <p className="intro-copy">{DATA.about}</p>
@@ -115,7 +131,7 @@ export default function Home() {
             <SectionTitle eyebrow="01 / THE JOURNEY">Professional experience</SectionTitle>
             <div className="timeline">
               {DATA.experience.map((exp, index) => (
-                <motion.article key={exp.title} className="timeline-item" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: index * .08 }}>
+                <motion.article key={exp.title} className="timeline-item" initial={{ opacity: 1, y: 0 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: index * .04 }}>
                   <span className="timeline-date">{exp.date}</span>
                   <div className="timeline-content"><span className="timeline-dot" /><h3>{exp.title}</h3><p className="item-company">{exp.company}</p><p className="item-description">{exp.desc}</p></div>
                 </motion.article>
@@ -127,7 +143,7 @@ export default function Home() {
             <SectionTitle eyebrow="02 / SELECTED WORK">Featured builds</SectionTitle>
             <div className="project-grid">
               {DATA.projects.map((project, index) => (
-                <motion.article key={project.title} className="project-card" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: index * .08 }}>
+                <motion.article key={project.title} className="project-card" initial={{ opacity: 1, y: 0 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: index * .04 }}>
                   <div className="project-number">0{index + 1}</div><h3>{project.title}</h3><p>{project.desc}</p>
                   <div className="tag-list">{project.tech.split(",").map((tech) => <span key={tech}>{tech.trim()}</span>)}</div>
                   {(project.liveUrl || project.repoUrl) && <div className="project-actions">
