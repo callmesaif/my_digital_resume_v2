@@ -4,7 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { DATA } from "../data/content";
 import "./globals.css";
 
-const siteUrl = "https://saifurrehman-one.vercel.app";
+const siteUrl = "https://workwithsaifee.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
