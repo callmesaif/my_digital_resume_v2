@@ -1,19 +1,16 @@
 // data/content.js
 
 export const DATA = {
-  // --- Personal Info ---
   name: "Saif ur Rehman",
   role: "Full-Stack Developer & Digital Strategist",
   about: "I am a Next.js Developer passionate about building high-performance web applications and growing digital communities. I combine modern web technologies with creative content strategy to build useful products and engaging online experiences.",
 
-  // --- Social Links ---
   contact: {
     email: "saifurrehman9908@gmail.com",
     github: "https://github.com/callmesaif",
     linkedin: "https://linkedin.com/in/swordofallah",
   },
 
-  // --- Work Experience ---
   experience: [
     {
       title: "Full-Stack Web Developer",
@@ -29,40 +26,35 @@ export const DATA = {
     }
   ],
 
-  // --- Projects ---
   projects: [
     {
-      title: "Next.js Digital Resume",
+      title: "Digital Resume & Portfolio",
       tech: "Next.js, Tailwind CSS, Motion, Vercel",
-      desc: "A high-performance single-page application featuring live spotlight effects, intersection observers for navigation, and a fully responsive professional layout."
+      desc: "A high-performance personal portfolio with responsive navigation, animated content, print-ready CV layout, and live GitHub project discovery.",
+      liveUrl: "https://saifurrehman-one.vercel.app/",
+      repoUrl: "https://github.com/callmesaif/my_digital_resume_v2"
     },
     {
-      title: "Railway Spotting Web Portal",
-      tech: "Next.js, Node.js, Lucide Icons",
-      desc: "A digital platform concept for railway enthusiasts in Pakistan to track and share trainspotting adventures."
+      title: "Swaad Cafe",
+      tech: "Next.js, Supabase, Tailwind CSS",
+      desc: "A restaurant website and ordering experience prototype, with bilingual UX planning and an admin-oriented order management workflow.",
+      repoUrl: "https://github.com/callmesaif/Swaad_Cafe_Mandi_Bahauddin"
+    },
+    {
+      title: "RaiLoversPK",
+      tech: "Next.js, React, SEO, Vercel",
+      desc: "A railway-focused digital platform for Pakistan, bringing train information, railway enthusiast content, and community resources together.",
+      liveUrl: "https://therails.pk",
+      repoUrl: "https://github.com/callmesaif/railoverspk_portfolio"
     }
   ],
 
-  // --- Certifications ---
   certifications: [
-    {
-      title: "Using Computer and Mobile Devices",
-      issuer: "Cisco Networking Academy / GMD Academy",
-      date: "Oct 2024"
-    },
-    {
-      title: "Meta Front-End Developer Professional Certificate",
-      issuer: "Coursera",
-      date: "2024"
-    },
-    {
-      title: "Next.js & React Advanced Patterns",
-      issuer: "Vercel / Online",
-      date: "2024"
-    }
+    { title: "Using Computer and Mobile Devices", issuer: "Cisco Networking Academy / GMD Academy", date: "Oct 2024" },
+    { title: "Meta Front-End Developer Professional Certificate", issuer: "Coursera", date: "2024" },
+    { title: "Next.js & React Advanced Patterns", issuer: "Vercel / Online", date: "2024" }
   ],
 
-  // --- Education ---
   education: [
     {
       degree: "Bachelor of Business & Information Technology (BBIT)",
@@ -80,17 +72,8 @@ export const DATA = {
     }
   ],
 
-  // --- Technical Skills ---
   skills: [
-    "Next.js",
-    "React.js",
-    "Tailwind CSS",
-    "Node.js",
-    "JavaScript (ES6+)",
-    "TypeScript",
-    "Git & GitHub",
-    "Vercel Deployment",
-    "YouTube SEO",
-    "Video Editing"
+    "Next.js", "React.js", "Tailwind CSS", "Node.js", "JavaScript (ES6+)",
+    "TypeScript", "Git & GitHub", "Vercel Deployment", "YouTube SEO", "Video Editing"
   ]
 };
