@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "https://saifurrehman-one.vercel.app/sitemap.xml",
-    host: "https://saifurrehman-one.vercel.app",
+    sitemap: "https://workwithsaifee.vercel.app/sitemap.xml",
+    host: "https://workwithsaifee.vercel.app",
   };
 }
