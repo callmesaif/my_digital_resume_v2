@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { DATA } from "../data/content";
 
 const sections = ["About", "Experience", "Projects", "Certifications", "Education", "Skills", "Contact"];
+type GitHubRepo = { id: number; name: string; description: string | null; html_url: string; language: string | null; stargazers_count: number; updated_at: string };
 const GithubIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>;
 const LinkedinIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" /></svg>;
 const MailIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>;
 const DownloadIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>;
+const ExternalIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9" /><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" /></svg>;
 
 function SectionTitle({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
   return <div className="section-title"><span>{eyebrow}</span><h2>{children}</h2></div>;
@@ -18,6 +20,10 @@ function SectionTitle({ eyebrow, children }: { eyebrow: string; children: React.
 export default function Home() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [activeSection, setActiveSection] = useState("about");
+  const [repositories, setRepositories] = useState<GitHubRepo[]>([]);
+  const [reposLoading, setReposLoading] = useState(true);
+  const [reposError, setReposError] = useState(false);
+  const [contactStatus, setContactStatus] = useState("");
 
   useEffect(() => {
     const move = (event: MouseEvent) => setMousePos({ x: event.clientX, y: event.clientY });
@@ -34,12 +40,41 @@ export default function Home() {
     };
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/github")
+      .then((response) => {
+        if (!response.ok) throw new Error("GitHub repositories could not be loaded");
+        return response.json();
+      })
+      .then((items: GitHubRepo[]) => { if (!cancelled) setRepositories(items); })
+      .catch(() => { if (!cancelled) setReposError(true); })
+      .finally(() => { if (!cancelled) setReposLoading(false); });
+    return () => { cancelled = true; };
+  }, []);
+
   const navLinks = sections.map((item) => (
     <a key={item} href={`#${item.toLowerCase()}`} aria-current={activeSection === item.toLowerCase() ? "location" : undefined}
       className={activeSection === item.toLowerCase() ? "nav-link active" : "nav-link"}>
       <span className="nav-line" />{item}
     </a>
   ));
+
+  function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") || "").trim();
+    const email = String(form.get("email") || "").trim();
+    const message = String(form.get("message") || "").trim();
+    if (!name || !email || !message) {
+      setContactStatus("Please complete all fields before continuing.");
+      return;
+    }
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nReply email: ${email}\n\n${message}`);
+    setContactStatus("Opening your email app with the message ready to send.");
+    window.location.href = `mailto:${DATA.contact.email}?subject=${subject}&body=${body}`;
+  }
 
   return (
     <div className="portfolio-shell">
@@ -54,7 +89,7 @@ export default function Home() {
             <h1>{DATA.name}</h1>
             <p className="profile-role">{DATA.role}</p>
             <p className="profile-location">Building useful digital experiences, one project at a time.</p>
-            <button onClick={() => window.print()} className="cv-button"><DownloadIcon />Generate & Download CV</button>
+            <button onClick={() => window.print()} className="cv-button" title="Choose Save as PDF in the print dialog"><DownloadIcon />Export CV / PDF</button>
             <nav className="desktop-nav" aria-label="Portfolio sections">{navLinks}</nav>
           </div>
           <div className="profile-bottom">
@@ -95,8 +130,22 @@ export default function Home() {
                 <motion.article key={project.title} className="project-card" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: index * .08 }}>
                   <div className="project-number">0{index + 1}</div><h3>{project.title}</h3><p>{project.desc}</p>
                   <div className="tag-list">{project.tech.split(",").map((tech) => <span key={tech}>{tech.trim()}</span>)}</div>
+                  {(project.liveUrl || project.repoUrl) && <div className="project-actions">
+                    {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live preview <ExternalIcon /></a>}
+                    {project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Source code <GithubIcon /></a>}
+                  </div>}
                 </motion.article>
               ))}
+            </div>
+
+            <div className="github-showcase">
+              <div className="github-showcase-heading"><div><span className="eyebrow">OPEN SOURCE / GITHUB</span><h3>Recent repositories</h3></div><a href={DATA.contact.github} target="_blank" rel="noopener noreferrer">View GitHub <ExternalIcon /></a></div>
+              {reposLoading ? <p className="github-state">Loading public repositories…</p> : reposError ? <p className="github-state">GitHub projects are temporarily unavailable. Visit the GitHub profile to explore repositories.</p> : repositories.length === 0 ? <p className="github-state">No public repositories found.</p> : <div className="repo-grid">
+                {repositories.map((repo) => <a className="repo-card" href={repo.html_url} target="_blank" rel="noopener noreferrer" key={repo.id}>
+                  <div className="repo-card-top"><GithubIcon /><span>↗</span></div><h4>{repo.name.replaceAll("-", " ")}</h4><p>{repo.description || "Public project and source repository."}</p>
+                  <div className="repo-meta">{repo.language && <span>{repo.language}</span>}<span>★ {repo.stargazers_count}</span><span>Updated {new Date(repo.updated_at).toLocaleDateString()}</span></div>
+                </a>)}
+              </div>}
             </div>
           </section>
 
@@ -121,7 +170,16 @@ export default function Home() {
 
           <section id="contact" className="content-section contact-section">
             <SectionTitle eyebrow="06 / SAY HELLO">Let's connect</SectionTitle>
-            <div className="contact-card"><div><h3>Have a project in mind?</h3><p>For collaborations, opportunities, or just a thoughtful conversation, feel free to reach out.</p></div><a className="contact-button" href={`mailto:${DATA.contact.email}`}>Email me <span>↗</span></a></div>
+            <div className="contact-card contact-card-form">
+              <div className="contact-intro"><h3>Have a project in mind?</h3><p>Send a short introduction and your email app will open with the message addressed to me.</p><a href={`mailto:${DATA.contact.email}`}>{DATA.contact.email}</a></div>
+              <form className="contact-form" onSubmit={handleContactSubmit}>
+                <label>Your name<input name="name" type="text" autoComplete="name" placeholder="How should I address you?" required /></label>
+                <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
+                <label>Your message<textarea name="message" rows={4} placeholder="Tell me a little about your project…" required /></label>
+                <button className="contact-button" type="submit">Prepare email <span>↗</span></button>
+                <p className="contact-status" role="status" aria-live="polite">{contactStatus}</p>
+              </form>
+            </div>
           </section>
           <footer className="site-footer"><span>Designed & built with care.</span><span>Next.js · Tailwind CSS · Motion</span></footer>
         </main>
