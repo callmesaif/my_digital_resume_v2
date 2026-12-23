@@ -41,9 +41,11 @@ export const DATA = {
       repoUrl: "https://github.com/callmesaif/Swaad_Cafe_Mandi_Bahauddin"
     },
     {
-      title: "Railway Spotting Web Portal",
-      tech: "Next.js, Node.js, Lucide Icons",
-      desc: "A digital platform concept for railway enthusiasts in Pakistan to track and share trainspotting adventures."
+      title: "RaiLoversPK",
+      tech: "Next.js, React, SEO, Vercel",
+      desc: "A railway-focused digital platform for Pakistan, bringing train information, railway enthusiast content, and community resources together.",
+      liveUrl: "https://therails.pk",
+      repoUrl: "https://github.com/callmesaif/railoverspk_portfolio"
     }
   ],
 
